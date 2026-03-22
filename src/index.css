@@ -1,0 +1,90 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: dark;
+    --background: 220 26% 4%;
+    --foreground: 210 20% 96%;
+    --card: 222 22% 9%;
+    --card-foreground: 210 20% 96%;
+    --popover: 222 22% 9%;
+    --popover-foreground: 210 20% 96%;
+    --primary: 213 92% 57%;
+    --primary-foreground: 210 40% 98%;
+    --secondary: 222 18% 12%;
+    --secondary-foreground: 210 40% 96%;
+    --muted: 220 18% 11%;
+    --muted-foreground: 215 10% 64%;
+    --accent: 48 95% 58%;
+    --accent-foreground: 220 26% 4%;
+    --destructive: 0 72% 57%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 221 13% 20%;
+    --input: 221 13% 20%;
+    --ring: 213 92% 57%;
+    --radius: 0.75rem;
+    --game-bg: #0c0e12;
+    --game-panel: #13161b;
+    --game-panel-alt: #0f1217;
+    --game-rail: #000000;
+    --game-line: rgba(255, 255, 255, 0.08);
+    --game-slot: #131518;
+    --game-slot-muted: #22262f;
+    --game-blue: #2e90fa;
+    --game-gold: #fac515;
+    --game-green: #12b76a;
+    --game-red: #ef4444;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  html::-webkit-scrollbar,
+  body::-webkit-scrollbar {
+    display: none;
+  }
+
+  body {
+    @apply min-h-screen bg-background text-foreground antialiased;
+    font-family: Inter, "Noto Sans SC", "Segoe UI", sans-serif;
+    background: linear-gradient(180deg, #05070a 0%, #0c0e12 14%, #080a0e 100%);
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  button {
+    @apply cursor-pointer;
+  }
+
+  #root {
+    @apply min-h-screen;
+  }
+
+  div[data-radix-popper-content-wrapper] {
+    width: var(--radix-popper-anchor-width) !important;
+  }
+
+  div[data-radix-popper-content-wrapper] > * {
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+}
+
+@layer utilities {
+  .game-surface {
+    @apply border border-white/10 bg-card/95 backdrop-blur;
+  }
+
+  .game-divider {
+    @apply border-t border-white/10;
+  }
+}
